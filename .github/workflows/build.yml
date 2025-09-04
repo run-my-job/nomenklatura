@@ -7,7 +7,7 @@ permissions:
 
 jobs:
   build:
-    runs-on: ubuntu-latest
+    runs-on: puzl-ubuntu-latest
     strategy:
       matrix:
         db_url:
@@ -55,10 +55,10 @@ jobs:
           NOMENKLATURA_DB_URL: ${{ matrix.db_url }}
         run: |
           make test
-  
+
   release:
     needs: build
-    runs-on: ubuntu-latest
+    runs-on: puzl-ubuntu-latest
     steps:
       - uses: actions/checkout@v4
       - name: Set up Python
@@ -76,9 +76,9 @@ jobs:
         run: |
           python3 -m build --wheel
       - name: Publish a Python distribution to PyPI
-        if: github.event_name == 'push' && startsWith(github.event.ref, 'refs/tags')
+        if: github.event_name == 'push' && startsWith(github.event.ref, 
+          'refs/tags')
         uses: pypa/gh-action-pypi-publish@release/v1
         with:
           skip-existing: true
           verbose: true
-  
